@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大人のワンダーフォーゲル部 | 日帰り登山・富士登山ツアー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 会員ログイン（追加分） */
+    .member-login{display:inline-flex;align-items:center;gap:6px;flex:none;height:40px;padding:0 12px 0 6px;margin-left:8px;border-radius:9999px;background:var(--green);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(46,125,50,.3);transition:background .3s ease}
+    .member-login:hover{background:#1B5E20;color:#fff}
+    .member-login:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+    .member-login svg{width:28px;height:28px;flex:none}
+    @media (min-width:1101px) and (max-width:1399px){.member-login{width:40px;padding:0;justify-content:center}.member-login span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+    @media (max-width:1100px){.member-login{margin-left:auto;margin-right:8px}}
+    @media (max-width:420px){.member-login span{display:none}.member-login{width:40px;padding:0;justify-content:center}}
+    .member-band{background:var(--green-pale);padding:40px 0}
+    .member-band .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+    .member-band h2{font-size:22px;font-weight:900;color:var(--green);margin:0 0 4px}
+    .member-band p{margin:0;color:var(--text-light)}
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="header__logo">
+        <span class="logo-icon">⛰️</span>
+        <div class="logo-text">
+          <span class="logo-main">大人のワンダーフォーゲル部</span>
+          <span class="logo-sub">Wandervogel for Adults</span>
+        </div>
+      </a>
+      <nav class="nav" id="nav">
+        <ul class="nav__list">
+          <li><a href="#about"   class="nav__link">部について</a></li>
+          <li><a href="#tours"   class="nav__link">ツアー一覧</a></li>
+          <li><a href="#tsukuba" class="nav__link">🌿 筑波山</a></li>
+          <li><a href="#fuji"    class="nav__link">🗻 富士登山</a></li>
+          <li><a href="#fuji3month" class="nav__link">📋 伴走プログラム</a></li>
+          <li><a href="#features" class="nav__link">特徴</a></li>
+          <li><a href="#voice"   class="nav__link">部員の声</a></li>
+          <li><a href="#album"   class="nav__link">📷 アルバム</a></li>
+          <li><a href="#contact" class="nav__link nav__link--cta">お申し込み</a></li>
+        </ul>
+      </nav>
+      <a href="https://glittering-marigold-5b46fd.netlify.app/#login" class="member-login" title="会員ログイン"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="rgba(255,255,255,.22)"/><circle cx="14" cy="11" r="4.5" fill="#fff"/><path d="M6 22.5c1.4-4.2 4.6-6 8-6s6.6 1.8 8 6" fill="#fff"/></svg><span>会員ログイン</span></a>
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="top">
+    <div class="hero__bg">
+      <svg class="hero__mountain" viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,400 200,180 400,280 600,100 800,220 1000,60 1200,200 1440,120 1440,400" fill="rgba(255,255,255,0.08)"/>
+        <polygon points="0,400 300,220 500,320 720,140 950,260 1150,100 1440,200 1440,400" fill="rgba(255,255,255,0.05)"/>
+      </svg>
+    </div>
+    <div class="hero__content container">
+      <p class="hero__tag">🏔️ 大人だからこそ、山が楽しい</p>
+      <h1 class="hero__title">さあ、山へ行こう。<br><span>仲間と一緒に。</span></h1>
+      <p class="hero__desc">登山初心者から経験者まで、同世代の仲間と楽しむ<br>日帰り登山・富士登山ツアー</p>
+      <div class="hero__buttons">
+        <a href="#tours"   class="btn btn--primary">ツアーを見る ▶</a>
+        <a href="#contact" class="btn btn--outline">無料で相談する</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat">
+          <span class="stat__num">120<small>名</small></span>
+          <span class="stat__label">日帰り参加者（延べ）</span>
+        </div>
+        <div class="stat__divider"></div>
+        <div class="stat">
+          <span class="stat__num">28<small>名</small></span>
+          <span class="stat__label">富士登山参加者</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__wave">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">ABOUT</span>
+        <h2 class="section-title">大人のワンダーフォーゲル部とは</h2>
+        <p class="section-desc">30代・40代・50代以上の方が中心の、登山を楽しむコミュニティ型ツアーサービスです。</p>
+      </div>
+      <div class="about__grid">
+        <div class="about__visual reveal">
+          <div class="about__img-wrap">
+            <div class="mountain-scene">
+              <div class="ms__sky"></div>
+              <div class="ms__sun">☀️</div>
+              <div class="ms__cloud ms__cloud--1">☁️</div>
+              <div class="ms__cloud ms__cloud--2">☁️</div>
+              <div class="ms__mount ms__mount--back"></div>
+              <div class="ms__mount ms__mount--mid"></div>
+              <div class="ms__mount ms__mount--front"></div>
+              <div class="ms__ground"></div>
+              <div class="ms__figures">🧗🚶‍♀️🚶🧗‍♀️</div>
+            </div>
+            <div class="about__badge">
+              <span class="about__badge-num">創部</span>
+              <span class="about__badge-year">2021年</span>
+            </div>
+          </div>
+        </div>
+        <div class="about__content reveal">
+          <h3 class="about__heading">登山は、大人の「部活」です</h3>
+          <p class="about__text">
+            ワンダーフォーゲルとは、ドイツ語で「渡り鳥」を意味します。
+            自由に空を飛ぶ鳥のように、山と自然を自由に楽しむ——それが私たちのコンセプトです。
+          </p>
+          <p class="about__text">
+            専門的な知識がなくても大丈夫。経験豊富なガイドが同行するので、
+            初めての方も安心して参加できます。同世代の仲間との出会いも、登山の大きな楽しみのひとつです。
+          </p>
+          <ul class="about__checklist">
+            <li><span class="check-icon">✅</span> 経験豊富な山岳ガイドが全コース同行</li>
+            <li><span class="check-icon">✅</span> 初心者向けから上級者コースまで幅広く対応</li>
+            <li><span class="check-icon">✅</span> 少人数制（最大15名）でアットホームな雰囲気</li>
+            <li><span class="check-icon">✅</span> 登山装備のレンタルあり・手ぶらでもOK</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TOURS ========== -->
+  <section class="tours section" id="tours">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">TOURS</span>
+        <h2 class="section-title">ツアー一覧</h2>
+        <p class="section-desc">難易度・目的別にツアーをご用意しています</p>
+      </div>
+      <div class="tour-filter reveal">
+        <button class="filter-btn active" data-filter="all">🗾 すべて</button>
+        <button class="filter-btn" data-filter="beginner">🌿 初心者向け</button>
+        <button class="filter-btn" data-filter="fuji">🗻 富士登山</button>
+      </div>
+      <div class="tours__grid" id="toursGrid">
+        <!-- JS で生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TSUKUBA RETREAT 2026 ========== -->
+  <section class="fuji-section section" id="tsukuba">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="section-header reveal">
+        <span class="section-tag">TSUKUBA RETREAT 2026</span>
+        <h2 class="section-title">筑波山リトリート★ハイキング</h2>
+        <p class="section-desc">五感を解放して、身体と心で「気持ちいい〜〜！！」を味わおう</p>
+      </div>
+
+      <!-- イントロ -->
+      <div class="fuji-prep reveal">
+        <p class="fuji-prep__desc">
+          新緑の時期は、大自然に囲まれ、肩の力を抜いて全身を動かし、五感を解放させ、体中で「気持ちいい〜〜！！」を味わっちゃいましょう。<br><br>
+          今回選んだ場所は、<strong>筑波山</strong>。有数のパワースポットでもありますし、老若男女が楽しめるところです。<strong>運動不足で体力に自信がない方も、しっかりサポートしますので、帰るときには「来てよかった！」と身体と心の声が溢れているはずです。</strong><br><br>
+          それと、あんなに体を動かしていたのに、「あれ！？」次の日にそこまで悪影響なく仕事ができることにも驚くかも！？
+        </p>
+        <div style="text-align:center;margin-top:1.5rem">
+          <a href="#contact" class="btn btn--primary">参加を申し込む ▶</a>
+        </div>
+      </div>
+
+      <!-- 企画概要 -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">PLAN OVERVIEW</span>
+        <h2 class="section-title">企画概要</h2>
+      </div>
+      <div class="fuji-plan-grid">
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">📅</div>
+          <div class="fuji-plan-label">開催日</div>
+          <div class="fuji-plan-value">5月30日</div>
+          <div class="fuji-plan-sub">2026年（土曜日）</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">📍</div>
+          <div class="fuji-plan-label">集合</div>
+          <div class="fuji-plan-value">つくば駅</div>
+          <div class="fuji-plan-sub">AM 9:00集合</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">👥</div>
+          <div class="fuji-plan-label">定員</div>
+          <div class="fuji-plan-value">〜8名</div>
+          <div class="fuji-plan-sub">先着順・乗り合いOK</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">❤️</div>
+          <div class="fuji-plan-label">対象</div>
+          <div class="fuji-plan-value">初心者歓迎</div>
+          <div class="fuji-plan-sub">体力に自信がない方もOK</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">💴</div>
+          <div class="fuji-plan-label">参加費</div>
+          <div class="fuji-plan-value">¥5,000</div>
+          <div class="fuji-plan-sub">実費は別途（目安¥5,870）</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">🌿</div>
+          <div class="fuji-plan-label">コース</div>
+          <div class="fuji-plan-value">筑波山</div>
+          <div class="fuji-plan-sub">御幸ヶ原コース（日帰り）</div>
+        </div>
+      </div>
+
+      <!-- スケジュール -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">SCHEDULE</span>
+        <h2 class="section-title">当日のスケジュール</h2>
+      </div>
+      <div class="fuji-schedule-grid" style="grid-template-columns:1fr">
+        <div class="reveal">
+          <div class="fuji-timeline">
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">09:00</span>
+              <div class="fuji-event"><strong>つくば駅 集合</strong><br>出発準備</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">09:10</span>
+              <div class="fuji-event"><strong>駅を出発</strong><br>バスor乗り合い乗用車</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">09:30</span>
+              <div class="fuji-event"><strong>筑波山神社 到着・参拝</strong><br>手を清め、「登らせて頂きます」と神様にご挨拶</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">10:00</span>
+              <div class="fuji-event"><strong>登山スタート</strong><br>準備体操・脈拍計測。参加者ごとのペースを見ながら楽しく散策。弁慶の七戻りなどスリリングなスポットも体験！</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">12:00</span>
+              <div class="fuji-event"><strong>女体山 到着</strong><br>絶景をバックに写真撮影</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">12:30</span>
+              <div class="fuji-event"><strong>☕ 御幸ヶ原 ── 鴨カフェ</strong><br>主催者から温かい飲み物などを提供。希望者は男体山も挑戦！お団子・双眼鏡での展望も楽しもう</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">13:30</span>
+              <div class="fuji-event"><strong>ケーブルカーにて宮脇駅へ下山</strong></div>
+            </div>
+            <div class="fuji-timeline-item fuji-timeline-item--highlight">
+              <span class="fuji-time">14:00</span>
+              <div class="fuji-event"><strong>🛁 つくば湯（温泉）</strong><br>露天風呂から登ってきた筑波山を見上げながら「ふぅ〜」。釜飯・お蕎麦などでお食事後、リトリートワーク</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">夕方</span>
+              <div class="fuji-event"><strong>筑波山神社 参拝 → つくば駅にて解散</strong><br>感謝と宣言を神様に届けて締めくくり</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- リトリートワーク -->
+      <div class="fuji-prep reveal" style="margin-top:3rem">
+        <div class="fuji-prep__badge">温泉後のリトリートワーク（例）</div>
+        <h3 class="fuji-prep__title">登山後だから降りてくるもの ── 新しい視点と直観</h3>
+        <p class="fuji-prep__desc">
+          リトリートをした後は、思考や頭の声が弱まり、新たな視点や直観が降りてくることがよくあります。<br>
+          ワークの内容は参加者の希望にあわせて設計しますが、候補の一例として──
+        </p>
+        <div class="fuji-prep__steps">
+          <div class="fuji-prep__step">
+            <span class="fuji-prep__step-num">🎨</span>
+            <div>
+              <strong>イメージワーク</strong>
+              <p>画用紙と色鉛筆・マーカーを用意。言葉ではなく直感で「半年後の自分」を描き、参加者でシェアする</p>
+            </div>
+          </div>
+          <div class="fuji-prep__step fuji-prep__step--goal">
+            <span class="fuji-prep__step-num">🙏</span>
+            <div>
+              <strong>神社で宣言・祈り</strong>
+              <p>ワーク後、その良い気分のまま再度参拝。神様にお礼と自分の宣言を届けてから解散</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 費用内訳 -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">ESTIMATED COST</span>
+        <h2 class="section-title">費用の目安</h2>
+        <p class="section-desc">お一人様 日帰り</p>
+      </div>
+      <div class="fuji-cost-grid">
+        <div class="fuji-cost-card fuji-cost-card--dark reveal">
+          <div class="fuji-cost-head"><h3>鴨さんへ振込</h3><p>事前にお振込</p></div>
+          <div class="fuji-cost-items">
+            <div class="fuji-cost-item"><span>参加費</span><span>¥5,000</span></div>
+          </div>
+          <div class="fuji-cost-subtotal"><span>小計</span><span>¥5,000</span></div>
+        </div>
+        <div class="fuji-cost-card fuji-cost-card--orange reveal">
+          <div class="fuji-cost-head"><h3>各自負担（実費）</h3><p>現地でご精算</p></div>
+          <div class="fuji-cost-items">
+            <div class="fuji-cost-item"><span>バス（つくば駅〜筑波山神社）</span><span>¥740</span></div>
+            <div class="fuji-cost-item"><span>お賽銭</span><span>お気持ちで</span></div>
+            <div class="fuji-cost-item"><span>ケーブルカー（片道）</span><span>¥590</span></div>
+            <div class="fuji-cost-item"><span>温泉（つくば湯）</span><span>¥1,300</span></div>
+            <div class="fuji-cost-item"><span>お食事</span><span>約¥1,000</span></div>
+            <div class="fuji-cost-item"><span>リトリートワーク</span><span>¥2,000</span></div>
+            <div class="fuji-cost-item"><span>バス（筑波山神社〜つくば駅）</span><span>¥740</span></div>
+            <div class="fuji-cost-item"><span>お菓子・飲み物</span><span>約¥500</span></div>
+          </div>
+          <div class="fuji-cost-subtotal"><span>小計</span><span>約¥6,870</span></div>
+        </div>
+      </div>
+      <div class="fuji-cost-total reveal">
+        <span class="fuji-cost-total-label">TOTAL 合計目安（お一人様・日帰り）</span>
+        <span class="fuji-cost-total-value">約¥10,870〜</span>
+      </div>
+      <p class="fuji-gear-note reveal">🚗 乗り合い参加（鴨さん車）の場合はバス代の代わりにガソリン代を頂きます。定員8名以下で調整します。</p>
+
+      <!-- 服装・持ち物 -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">CLOTHING & GEAR</span>
+        <h2 class="section-title">服装・持ち物</h2>
+      </div>
+      <div class="fuji-gear-grid">
+        <div class="fuji-gear-card reveal">
+          <h3>👟 服装</h3>
+          <ul>
+            <li>運動靴（スニーカーでOK）</li>
+            <li>動きやすい服装</li>
+            <li>着替えとタオル（温泉用）</li>
+            <li>タオルはレンタルも可</li>
+          </ul>
+        </div>
+        <div class="fuji-gear-card reveal">
+          <h3>🎒 持ち物</h3>
+          <ul>
+            <li>水（500ml以上）・行動食</li>
+            <li>レインウェアor折りたたみ傘</li>
+            <li>日焼け止め・帽子</li>
+            <li>モバイルバッテリー</li>
+          </ul>
+        </div>
+        <div class="fuji-gear-card reveal">
+          <h3>☔ 雨天の場合</h3>
+          <ul>
+            <li>軽い雨 → 御幸ヶ原コースに変更</li>
+            <li>軽い雨 → ケーブルカー利用に変更</li>
+            <li>大雨・暴風 → 専用グループで中止連絡</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="fuji-prep reveal" style="text-align:center;margin-top:3rem">
+        <h3 class="fuji-prep__title">「来てよかった！」を一緒に体験しよう</h3>
+        <p class="fuji-prep__desc">参加ご希望の方はお申し込みボタンから、または鴨さんへ直接メッセージをお送りください。</p>
+        <a href="#contact" class="btn btn--primary" style="margin-top:1rem">参加を申し込む ▶</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== FUJI CLIMB 2026 ========== -->
+  <section class="fuji-section section" id="fuji">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="section-header reveal">
+        <span class="section-tag">FUJI CLIMB 2026</span>
+        <h2 class="section-title">富士登山 1泊2日コース</h2>
+        <p class="section-desc">挑戦の夏、はじまる ── 一緒に日本最高峰へ</p>
+      </div>
+
+      <!-- 富士山基本データ + 吉田ルート -->
+      <div class="fuji-about">
+        <div class="fuji-stats-col reveal">
+          <div class="fuji-data-card">
+            <span class="fuji-data-num">3,776<span class="fuji-data-unit">m</span></span>
+            <span class="fuji-data-label">日本最高峰</span>
+            <span class="fuji-data-sub">剣ヶ峰の標高</span>
+          </div>
+          <div class="fuji-data-card">
+            <span class="fuji-data-num">12<span class="fuji-data-unit">h</span></span>
+            <span class="fuji-data-label">コースタイム</span>
+            <span class="fuji-data-sub">吉田ルート（往復）</span>
+          </div>
+          <div class="fuji-data-card">
+            <span class="fuji-data-num">1,471<span class="fuji-data-unit">m</span></span>
+            <span class="fuji-data-label">標高差</span>
+            <span class="fuji-data-sub">5合目〜山頂</span>
+          </div>
+        </div>
+        <div class="fuji-route-col reveal">
+          <h3 class="fuji-route-title">🗻 吉田ルート <span>YOSHIDA TRAIL</span></h3>
+          <ul class="fuji-route-list">
+            <li>登山者の約半数が選ぶ人気ルート</li>
+            <li>標高2,305mの5合目からスタート</li>
+            <li>山小屋が多く休憩・宿泊が安心</li>
+            <li>救護所が2か所あり初心者に心強い</li>
+            <li>ご来光スポットとして有名</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 企画概要 -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">PLAN OVERVIEW</span>
+        <h2 class="section-title">今回の企画について</h2>
+      </div>
+      <div class="fuji-plan-grid">
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">📅</div>
+          <div class="fuji-plan-label">日程</div>
+          <div class="fuji-plan-value">2026年8月</div>
+          <div class="fuji-plan-sub">日程は調整中</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">🗺️</div>
+          <div class="fuji-plan-label">コース</div>
+          <div class="fuji-plan-value">吉田ルート</div>
+          <div class="fuji-plan-sub">5合目〜山頂（1泊2日）</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">👥</div>
+          <div class="fuji-plan-label">定員</div>
+          <div class="fuji-plan-value">7名</div>
+          <div class="fuji-plan-sub">先着順</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">❤️</div>
+          <div class="fuji-plan-label">対象</div>
+          <div class="fuji-plan-value">初心者歓迎</div>
+          <div class="fuji-plan-sub">40〜50代・親子もOK</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">💴</div>
+          <div class="fuji-plan-label">費用</div>
+          <div class="fuji-plan-value">約 ¥41,000</div>
+          <div class="fuji-plan-sub">1泊2日・お一人様目安</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">🤝</div>
+          <div class="fuji-plan-label">サポート</div>
+          <div class="fuji-plan-value">3ヶ月間</div>
+          <div class="fuji-plan-sub">体力づくりから装備まで一緒に準備</div>
+        </div>
+      </div>
+
+      <!-- 初心者でも大丈夫？ -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">FOR BEGINNERS</span>
+        <h2 class="section-title">初心者でも大丈夫？</h2>
+      </div>
+      <div class="fuji-beginner">
+        <div class="fuji-worry reveal">
+          <h3>🙈 よくある不安</h3>
+          <ul>
+            <li>体力に自信がない…</li>
+            <li>登山の経験がほぼない</li>
+            <li>高山病が心配</li>
+            <li>何を準備すればいいかわからない</li>
+            <li>途中でリタイアしたら？</li>
+          </ul>
+        </div>
+        <div class="fuji-support reveal">
+          <h3>✅ 鴨さんがサポート</h3>
+          <ul>
+            <li>3ヶ月前から体力づくりメニューを提供</li>
+            <li>経験者と一緒に登るので安心</li>
+            <li>高山病対策・ペース配分を事前レクチャー</li>
+            <li>装備リスト・レンタル情報を完全サポート</li>
+            <li>無理せずリタイアOK・全員で支え合う</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 準備サポート -->
+      <div class="fuji-prep reveal">
+        <div class="fuji-prep__badge">3ヶ月間の準備サポート</div>
+        <h3 class="fuji-prep__title">ただ一緒に登るだけじゃない。<br>頂上までの準備を、二人三脚で。</h3>
+        <p class="fuji-prep__desc">
+          申込み後は、参加者専用の<strong>トレーニング管理表（Googleスプレッドシート）</strong>をご案内します。
+          日々の運動記録をGoogleフォームで入力するだけで、体力づくりの進捗が一目でわかります。
+          鴨さんが状況を確認しながら、ペースに合わせたアドバイスをお届けします。
+        </p>
+        <div class="fuji-prep__steps">
+          <div class="fuji-prep__step">
+            <span class="fuji-prep__step-num">01</span>
+            <div>
+              <strong>申込み・個別相談</strong>
+              <p>参加の意思を伝えると、専用の管理表と体力づくりメニューをご案内</p>
+            </div>
+          </div>
+          <div class="fuji-prep__step">
+            <span class="fuji-prep__step-num">02</span>
+            <div>
+              <strong>3ヶ月間のトレーニング</strong>
+              <p>毎日の運動をGoogleフォームで記録 → スプレッドシートで進捗を共有・管理</p>
+            </div>
+          </div>
+          <div class="fuji-prep__step">
+            <span class="fuji-prep__step-num">03</span>
+            <div>
+              <strong>装備・当日準備</strong>
+              <p>装備チェックリストの確認、当日の集合・流れを事前にしっかり共有</p>
+            </div>
+          </div>
+          <div class="fuji-prep__step fuji-prep__step--goal">
+            <span class="fuji-prep__step-num">🎉</span>
+            <div>
+              <strong>富士山 登頂！</strong>
+              <p>3ヶ月の準備があるから、自信を持って山頂を目指せる</p>
+            </div>
+          </div>
+        </div>
+        <p class="fuji-prep__note">📋 申込み後、参加者専用の管理表をご案内します。まずはお気軽にお問い合わせください。</p>
+      </div>
+
+      <!-- スケジュール -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">SCHEDULE</span>
+        <h2 class="section-title">当日のスケジュール</h2>
+      </div>
+      <div class="fuji-schedule-grid">
+        <div class="reveal">
+          <h3 class="fuji-day-title">☀️ 1日目 <span>集合〜山小屋泊</span></h3>
+          <div class="fuji-timeline">
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">07:00</span>
+              <div class="fuji-event"><strong>集合</strong><br>出発準備、車で富士山方面へ</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">11:00</span>
+              <div class="fuji-event"><strong>北口本宮冨士浅間神社</strong><br>登山の安全祈願</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">12:30</span>
+              <div class="fuji-event"><strong>5合目 到着</strong><br>高度順応・昼食</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">13:30</span>
+              <div class="fuji-event"><strong>登山スタート</strong><br>ゆっくりペースで標高を上げる</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">17:00</span>
+              <div class="fuji-event"><strong>7合目 山小屋 着</strong><br>夕食・就寝（早めに休む）</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <h3 class="fuji-day-title">🌅 2日目 <span>ご来光〜下山</span></h3>
+          <div class="fuji-timeline">
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">01:00</span>
+              <div class="fuji-event"><strong>起床</strong><br>身支度・防寒着を装着</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">01:30</span>
+              <div class="fuji-event"><strong>山小屋 出発</strong><br>ヘッドライトを点けて山頂へ</div>
+            </div>
+            <div class="fuji-timeline-item fuji-timeline-item--highlight">
+              <span class="fuji-time">07:00</span>
+              <div class="fuji-event"><strong>🎉 山頂 到着</strong><br>日本最高峰・剣ヶ峰を目指す</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">08:00</span>
+              <div class="fuji-event"><strong>下山開始</strong><br>膝に負担をかけないようリズミカルに</div>
+            </div>
+            <div class="fuji-timeline-item">
+              <span class="fuji-time">12:00</span>
+              <div class="fuji-event"><strong>5合目 到着</strong><br>解散・お疲れさまでした！</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 費用内訳 -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">ESTIMATED COST</span>
+        <h2 class="section-title">費用の目安</h2>
+        <p class="section-desc">お一人様 1泊2日</p>
+      </div>
+      <div class="fuji-cost-grid">
+        <div class="fuji-cost-card fuji-cost-card--dark reveal">
+          <div class="fuji-cost-head"><h3>鴨さん振込</h3><p>事前にお振込</p></div>
+          <div class="fuji-cost-items">
+            <div class="fuji-cost-item"><span>山小屋宿泊（1泊2食）</span><span>¥13,500</span></div>
+            <div class="fuji-cost-item"><span>登山サポート料</span><span>¥11,500</span></div>
+            <div class="fuji-cost-item"><span>レンタカー代</span><span>¥5,000</span></div>
+          </div>
+          <div class="fuji-cost-subtotal"><span>小計</span><span>¥30,000</span></div>
+        </div>
+        <div class="fuji-cost-card fuji-cost-card--mid reveal">
+          <div class="fuji-cost-head"><h3>共有</h3><p>車1台10名で按分</p></div>
+          <div class="fuji-cost-items">
+            <div class="fuji-cost-item"><span>高速代（往復）</span><span>¥686</span></div>
+            <div class="fuji-cost-item"><span>ガソリン代（往復）</span><span>¥460</span></div>
+          </div>
+          <div class="fuji-cost-subtotal"><span>小計</span><span>¥1,146</span></div>
+        </div>
+        <div class="fuji-cost-card fuji-cost-card--orange reveal">
+          <div class="fuji-cost-head"><h3>各自負担</h3><p>現地でご精算</p></div>
+          <div class="fuji-cost-items">
+            <div class="fuji-cost-item"><span>駐車場〜5合目バス</span><span>¥2,500</span></div>
+            <div class="fuji-cost-item"><span>入山料（必須）</span><span>¥4,000</span></div>
+            <div class="fuji-cost-item"><span>登山保険</span><span>¥660</span></div>
+            <div class="fuji-cost-item"><span>飲食・行動食</span><span>¥2,000</span></div>
+            <div class="fuji-cost-item"><span>トイレ代</span><span>¥800</span></div>
+            <div class="fuji-cost-item"><span>温泉・下山後食事</span><span>¥2,000</span></div>
+          </div>
+          <div class="fuji-cost-subtotal"><span>小計</span><span>¥11,960</span></div>
+        </div>
+      </div>
+      <div class="fuji-cost-total reveal">
+        <span class="fuji-cost-total-label">TOTAL 合計目安（お一人様 1泊2日）</span>
+        <span class="fuji-cost-total-value">¥41,106</span>
+      </div>
+
+      <!-- 装備・持ち物 -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">GEAR & EQUIPMENT</span>
+        <h2 class="section-title">装備・持ち物ガイド</h2>
+      </div>
+      <div class="fuji-gear-grid">
+        <div class="fuji-gear-card reveal">
+          <h3>👕 服装</h3>
+          <ul>
+            <li>レインウェア（必須）</li>
+            <li>防寒着・フリース</li>
+            <li>登山靴（くるぶし以上）</li>
+            <li>グローブ・帽子</li>
+            <li>速乾性Tシャツ・長袖</li>
+          </ul>
+        </div>
+        <div class="fuji-gear-card reveal">
+          <h3>🎒 装備</h3>
+          <ul>
+            <li>ザック（30L程度）</li>
+            <li>ヘッドライト（必須）</li>
+            <li>トレッキングポール</li>
+            <li>日焼け止め・サングラス</li>
+            <li>モバイルバッテリー</li>
+          </ul>
+        </div>
+        <div class="fuji-gear-card reveal">
+          <h3>💊 健康管理</h3>
+          <ul>
+            <li>高山病対策（深呼吸が基本）</li>
+            <li>酔い止め・痛み止め</li>
+            <li>絆創膏・常備薬</li>
+            <li>保険証のコピー</li>
+            <li>行動食・水（1L以上）</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fuji-gear-note reveal">💡 レンタルで揃えられるものも多数あります。詳細は個別にご相談ください！</p>
+
+    </div>
+  </section>
+
+  <!-- ========== FUJI 3-MONTH PROGRAM ========== -->
+  <section class="fuji-section section" id="fuji3month">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="section-header reveal">
+        <span class="section-tag">3-MONTH PROGRAM</span>
+        <h2 class="section-title">富士登山 3ヶ月伴走プログラム</h2>
+        <p class="section-desc">山を登るだけじゃない、自分を超える3ヶ月へ</p>
+      </div>
+
+      <!-- Intro -->
+      <div class="fuji-prep reveal">
+        <p class="fuji-prep__desc">
+          富士登山に、興味はあるけれど——<br><br>
+          「装備、何を買えばいいんだろう」「体力、ちゃんとつくのかな」「高山病、大丈夫かな」「途中でリタイアしたら、どうしよう」<br><br>
+          そんな不安を、ひとりで抱えていませんか。<br><br>
+          <strong>3ヶ月かけてゆっくり準備をすれば、不安は少しずつ「楽しみ」に変わっていきます。</strong>
+        </p>
+      </div>
+
+      <!-- 5 things -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">WHAT YOU GET</span>
+        <h2 class="section-title">このプログラムでお渡ししたいもの</h2>
+      </div>
+      <div class="fuji-prep reveal">
+        <div class="fuji-prep__steps">
+          <div class="fuji-prep__step">
+            <span class="fuji-prep__step-num">01</span>
+            <div>
+              <strong>装備・準備の具体的なアドバイス</strong>
+              <p>登山靴・雨具・ザックなど、どれも決して安くありません。「どれを買えばいいか」「レンタルで済むか」——僕の経験から具体的にお答えします。イメージが湧くだけで、不安はぐっと減ります。</p>
+            </div>
+          </div>
+          <div class="fuji-prep__step">
+            <span class="fuji-prep__step-num">02</span>
+            <div>
+              <strong>安全に登り切るための、トレーニング伴走</strong>
+              <p>3ヶ月間、トレーニング管理表を共有してお互いの進捗を見える化。定期的にオンラインで励まし合い。ひとりだとサボってしまうことも、仲間がいると不思議と続きます。</p>
+            </div>
+          </div>
+          <div class="fuji-prep__step">
+            <span class="fuji-prep__step-num">03</span>
+            <div>
+              <strong>「自分にもできる」と気づいていく対話</strong>
+              <p>富士登山を目指すことは、今までの自分の枠を少し超えること。「自分には無理かも」の奥にある「本当はやってみたい」という気持ちに向き合います。心理学でいう<em>スコトーマ（心理的盲点）</em>が外れると、「自分のなりたい姿を自分に許可していく」時間になります。</p>
+            </div>
+          </div>
+          <div class="fuji-prep__step">
+            <span class="fuji-prep__step-num">04</span>
+            <div>
+              <strong>登り切った先にある、生涯の自信</strong>
+              <p>富士山を登り切ると、人生のどこかで必ず「俺、あれ登ったし。」と思える瞬間が来ます。仕事で行き詰まった時も、何かに挑戦することをためらった時も——日本最高峰3,776mを登り切った自分が、静かに背中を押してくれる。これは、お金では買えない生涯の財産です。</p>
+            </div>
+          </div>
+          <div class="fuji-prep__step fuji-prep__step--goal">
+            <span class="fuji-prep__step-num">05</span>
+            <div>
+              <strong>ずっと続く、仲間との繋がり</strong>
+              <p>4年前、一緒に富士山を登った仲間とは今でも家族のように繋がっています。静岡に住むメンバーのところに泊まりに行ったり、子どもが生まれればお祝いをしたり——「富士山を一緒に登った」たった一回の体験から、血のつながりを超えた関係が続いています。このプログラムは、その入口です。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why 3 months -->
+      <div class="fuji-prep reveal" style="margin-top:3rem">
+        <div class="fuji-prep__badge">なぜ、3ヶ月なのか</div>
+        <h3 class="fuji-prep__title">「当日だけのツアー」とは、違うものをお渡ししたい</h3>
+        <p class="fuji-prep__desc">
+          富士登山は、準備不足や無理をすると命の危険もゼロではない山です。だからこそ3ヶ月という時間をかけて、
+          <strong>体を慣らし → 装備を整え → 心を整え → 仲間と繋がる</strong>
+          というプロセスを丁寧に踏んでいきたい。当日だけのツアーとは違うものをお渡ししたいのです。
+        </p>
+      </div>
+
+      <!-- Program Overview -->
+      <div class="section-header reveal" style="margin-top:4rem">
+        <span class="section-tag">PLAN OVERVIEW</span>
+        <h2 class="section-title">プログラム概要</h2>
+      </div>
+      <div class="fuji-plan-grid">
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">📅</div>
+          <div class="fuji-plan-label">期間</div>
+          <div class="fuji-plan-value">3ヶ月間</div>
+          <div class="fuji-plan-sub">2026年6月1日〜8月31日</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">💴</div>
+          <div class="fuji-plan-label">参加費</div>
+          <div class="fuji-plan-value">¥9,800</div>
+          <div class="fuji-plan-sub">第1期生・限定価格</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">👥</div>
+          <div class="fuji-plan-label">定員</div>
+          <div class="fuji-plan-value">5名</div>
+          <div class="fuji-plan-sub">第1期生・先着順</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">❤️</div>
+          <div class="fuji-plan-label">対象</div>
+          <div class="fuji-plan-value">経験不問</div>
+          <div class="fuji-plan-sub">富士登山を目指す方</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">💻</div>
+          <div class="fuji-plan-label">形式</div>
+          <div class="fuji-plan-value">オンライン</div>
+          <div class="fuji-plan-sub">LINE・管理表・Zoom</div>
+        </div>
+        <div class="fuji-plan-card reveal">
+          <div class="fuji-plan-icon">🎯</div>
+          <div class="fuji-plan-label">目標</div>
+          <div class="fuji-plan-value">富士山頂</div>
+          <div class="fuji-plan-sub">8月、一緒に登頂を目指す</div>
+        </div>
+      </div>
+
+      <!-- 含まれるもの/含まれないもの -->
+      <div class="fuji-beginner" style="margin-top:3rem">
+        <div class="fuji-support reveal">
+          <h3>✅ 含まれるもの</h3>
+          <ul>
+            <li>トレーニング管理表（Googleスプレッドシート）の共有</li>
+            <li>参加者同士のLINEグループへの招待</li>
+            <li>装備リスト・準備ガイドの提供</li>
+            <li>定期的なZoom質問会（60分）</li>
+            <li>8月の登山直前・最終チェック</li>
+            <li>下山後の振り返り会（オンライン）</li>
+          </ul>
+        </div>
+        <div class="fuji-worry reveal">
+          <h3>❌ 含まれないもの</h3>
+          <ul>
+            <li>当日の登山ガイド・同行</li>
+            <li>登山ツアー費用</li>
+            <li>装備のレンタル・購入費用</li>
+          </ul>
+          <p style="margin-top:1rem;font-size:.85rem;line-height:1.7;color:#666;">
+            ※ 当日の登山は、ガイド付きツアーへのお申し込みか経験のある方との同行を強く推奨しています。<br>
+            ※ 登山保険への加入をお願いしています。
+          </p>
+        </div>
+      </div>
+
+      <!-- 第1期生特典 -->
+      <div class="fuji-prep reveal" style="margin-top:3rem">
+        <div class="fuji-prep__badge">第1期生・特別な5名へ</div>
+        <h3 class="fuji-prep__title">少人数で、密度の高いサポートを</h3>
+        <p class="fuji-prep__desc">
+          第1期は5名限定。今回の富士登山メンバーと第1期生のみなさんと一緒に、このプログラムを育てていきたいと思っています。
+        </p>
+        <div class="fuji-prep__steps">
+          <div class="fuji-prep__step">
+            <span class="fuji-prep__step-num">🎁</span>
+            <div>
+              <strong>同行ツアーへの優先案内</strong>
+              <p>第2期以降の同行ツアー（鴨さんが現地で一緒に登るもの）に優先案内</p>
+            </div>
+          </div>
+          <div class="fuji-prep__step fuji-prep__step--goal">
+            <span class="fuji-prep__step-num">🏅</span>
+            <div>
+              <strong>コミュニティでの特別な位置付け</strong>
+              <p>「第1期生」として、今後のコミュニティの中心メンバーに</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- こんな方に -->
+      <div class="fuji-beginner" style="margin-top:3rem">
+        <div class="fuji-support reveal">
+          <h3>🙋 こんな方に来てほしい</h3>
+          <ul>
+            <li>富士山に、一度は登ってみたい方</li>
+            <li>ひとりで準備するのは不安な方</li>
+            <li>一緒に頑張る仲間が欲しい方</li>
+            <li>登山経験はないけれど、これから始めてみたい方</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="fuji-prep reveal" style="text-align:center;margin-top:3rem">
+        <h3 class="fuji-prep__title">3ヶ月、一緒に歩きませんか。</h3>
+        <p class="fuji-prep__desc">8月の山頂で、笑っていられるように。「ちょっと相談したい」「もう少し詳しく知りたい」そんなお声も大歓迎。まずは無料でお話しします。</p>
+        <a href="#contact" class="btn btn--primary" style="margin-top:1rem">お申し込み・無料相談はこちら ▶</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">FEATURES</span>
+        <h2 class="section-title">選ばれる6つの理由</h2>
+      </div>
+      <div class="features__grid">
+        <div class="feature-card reveal">
+          <div class="feature-card__icon">🗺️</div>
+          <h3 class="feature-card__title">プロガイド同行</h3>
+          <p class="feature-card__text">山岳ガイド資格を持つプロが全コースに同行。安全なルート選定から緊急時の対応まで、しっかりサポートします。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon">👥</div>
+          <h3 class="feature-card__title">少人数・アットホーム</h3>
+          <p class="feature-card__text">1グループ最大15名の少人数制。ガイドの目が届きやすく、参加者同士もすぐに仲良くなれます。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon">🎒</div>
+          <h3 class="feature-card__title">装備レンタル完備</h3>
+          <p class="feature-card__text">登山靴・レインウェア・ストックなど必要な装備はすべてレンタル可能。手ぶらでも参加できます。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon">🍱</div>
+          <h3 class="feature-card__title">山頂グルメ付き</h3>
+          <p class="feature-card__text">山頂での特製お弁当や、下山後の温泉・食事がセットになったプランも人気。登山後のお楽しみも充実。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon">🚌</div>
+          <h3 class="feature-card__title">乗り合わせで一緒に出発</h3>
+          <p class="feature-card__text">行き帰りは各自となりますが、鴨さんの乗用車（8名乗り）での乗り合わせも運行中。希望者は一緒に出発できるので、初めての方も安心です。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon">📸</div>
+          <h3 class="feature-card__title">フォトサービス</h3>
+          <p class="feature-card__text">専属カメラマンが同行するコースも。山頂での記念写真や絶景ショットをプロが撮影してお渡しします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VOICE ========== -->
+  <section class="voice section" id="voice">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">VOICE</span>
+        <h2 class="section-title">部員の声</h2>
+        <p class="section-desc">実際に参加された方々のリアルな感想です</p>
+      </div>
+      <div class="voice__grid">
+        <div class="voice-card reveal">
+          <div class="voice-card__stars">★★★★★</div>
+          <p class="voice-card__text">「ずっと山登りしたかったし、そういう仲間が欲しかった。自然を味わいながらゆっくり登れて、鴨さんのガイドのおかげで初めてでも安心でした。満足度は10点を超えています！」</p>
+          <div class="voice-card__author">
+            <span class="voice-card__avatar">👩</span>
+            <div>
+              <span class="voice-card__name">N.K さん</span>
+              <span class="voice-card__age">大山・富士登山コース参加</span>
+            </div>
+          </div>
+        </div>
+        <div class="voice-card reveal">
+          <div class="voice-card__stars">★★★★★</div>
+          <p class="voice-card__text">「知らない人との関わりで新しい学びがあると思って参加しました。五感ワークや呼吸に意識を向けながら歩くのが新鮮で、今ここに集中できた時間でした。また参加したいです。」</p>
+          <div class="voice-card__author">
+            <span class="voice-card__avatar">👨</span>
+            <div>
+              <span class="voice-card__name">K.T さん</span>
+              <span class="voice-card__age">大山・富士登山コース参加</span>
+            </div>
+          </div>
+        </div>
+        <div class="voice-card reveal">
+          <div class="voice-card__stars">★★★★★</div>
+          <p class="voice-card__text">「鴨さんが穏やかで親切で、初心者でも安全に楽しめました。山頂でのカモカフェが最高！みんなが同じ立場で自己開示できる雰囲気もよくて、富士山にも挑戦したくなりました。」</p>
+          <div class="voice-card__author">
+            <span class="voice-card__avatar">👩</span>
+            <div>
+              <span class="voice-card__name">J.K さん</span>
+              <span class="voice-card__age">大山・富士登山コース参加</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PHOTO ALBUM ========== -->
+  <!-- ========== 会員専用ページ（追加分） ========== -->
+  <section class="member-band">
+    <div class="container">
+      <div>
+        <h2>🔑 部員の方へ：会員専用ページ</h2>
+        <p>富士登山のトレーニング、ルート比較、持ち物チェック、過去のアルバムなどをまとめています。</p>
+      </div>
+      <a href="https://glittering-marigold-5b46fd.netlify.app/#login" class="btn btn--primary">会員ログイン ▶</a>
+    </div>
+  </section>
+
+  <section class="album section" id="album">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">PHOTO ALBUM</span>
+        <h2 class="section-title">フォトアルバム</h2>
+        <p class="section-desc">活動の思い出をご覧ください</p>
+      </div>
+      <div class="album-filter reveal">
+        <button class="album-filter-btn active" data-album="all">📷 すべて</button>
+        <button class="album-filter-btn" data-album="fuji">🗻 富士登山 2026.8</button>
+        <button class="album-filter-btn" data-album="tsukuba">⛰️ 筑波山</button>
+        <button class="album-filter-btn" data-album="oyama">🏔️ 大山</button>
+        <button class="album-filter-btn" data-album="jinja">⛩️ 神社参拝</button>
+      </div>
+      <div class="album__grid" id="albumGrid">
+        <!-- JS で生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="写真拡大表示">
+    <button class="lightbox__close" id="lightboxClose" aria-label="閉じる">✕</button>
+    <button class="lightbox__nav lightbox__prev" id="lightboxPrev" aria-label="前の写真">‹</button>
+    <button class="lightbox__nav lightbox__next" id="lightboxNext" aria-label="次の写真">›</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">CONTACT</span>
+        <h2 class="section-title">お申し込み・お問い合わせ</h2>
+        <p class="section-desc">ご不明な点はお気軽にご連絡ください。2営業日以内にご返信します。</p>
+      </div>
+      <div class="contact__inner">
+        <form class='contact-form reveal' id='contactForm' method='post' name='contact' novalidate>
+            <input type="hidden" name="form-name" value="contact">
+            <p style="display:none"><input name="bot-field"></p>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">お名前 <span class="required">必須</span></label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="山田 太郎" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">メールアドレス <span class="required">必須</span></label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="example@email.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="phone">電話番号</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="090-0000-0000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tour">ご興味のあるツアー</label>
+              <select id="tour" name="tour" class="form-select">
+                <option value="">選択してください</option>
+                <option value="tsukuba">筑波山リトリート★ハイキング（5月30日・¥5,000）</option>
+                <option value="fuji-1night">富士登山（1泊2日・2026年8月）</option>
+                <option value="fuji-prep">富士登山 3ヶ月伴走プログラム（6〜8月・¥9,800・定員5名）</option>
+                <option value="other">その他・ご質問</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">ご質問・ご要望</label>
+            <textarea id="message" name="message" class="form-textarea" rows="4" placeholder="ご自由にお書きください（参加人数・経験・ご希望など）"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">送信する ✉️</button>
+          <div class="form-success" id="formSuccess">
+            ✅ お問い合わせを受け付けました！2営業日以内にご連絡いたします。
+          </div>
+        </form>
+        <div class="contact-info reveal">
+          <div class="contact-info__sns">
+            <p>SNSでも情報発信中！</p>
+            <div class="sns-links">
+              <a href="https://www.instagram.com/kamozou2737/" class="sns-link sns-link--instagram" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
+              <a href="https://note.com/ideal_oxalis9063" class="sns-link sns-link--note" target="_blank" rel="noopener noreferrer">📝 note</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <a href="#top" class="footer__logo">
+          <span class="logo-icon">⛰️</span>
+          <div class="logo-text">
+            <span class="logo-main">大人のワンダーフォーゲル部</span>
+            <span class="logo-sub">Wandervogel for Adults</span>
+          </div>
+        </a>
+        <nav class="footer__nav">
+          <ul>
+            <li><a href="#about">部について</a></li>
+            <li><a href="#tours">ツアー一覧</a></li>
+            <li><a href="#features">特徴</a></li>
+            <li><a href="#voice">部員の声</a></li>
+            <li><a href="#album">フォトアルバム</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2026 大人のワンダーフォーゲル部 All Rights Reserved.</p>
+        <div class="footer__links">
+          <a href="#">プライバシーポリシー</a>
+          <a href="#">利用規約</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOPへ戻るボタン -->
+  <a href="#top" class="back-to-top" id="backToTop" aria-label="トップへ戻る">▲</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
