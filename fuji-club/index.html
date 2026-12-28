@@ -186,7 +186,7 @@ footer h3{color:var(--ink);font-size:16px}
 
 <div id="public">
 <header class="pubhead"><div class="wrap top">
- <a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#3b4a7a"/><path d="M5 25 L14 12 L18 17 L21 13 L29 25 Z" fill="#fff"/><circle cx="24" cy="10" r="3" fill="#e9553b"/></svg>大人のワンダーフォーゲル部</a>
+ <a class="logo" href="https://dapper-daffodil-f014a8.netlify.app/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#3b4a7a"/><path d="M5 25 L14 12 L18 17 L21 13 L29 25 Z" fill="#fff"/><circle cx="24" cy="10" r="3" fill="#e9553b"/></svg>大人のワンダーフォーゲル部</a>
  <button class="loginbtn" id="openLogin" type="button" aria-haspopup="dialog"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="rgba(255,255,255,.25)"/><circle cx="13" cy="10" r="4.2" fill="#fff"/><path d="M5.5 21c1.3-4 4.3-5.6 7.5-5.6s6.2 1.6 7.5 5.6" fill="#fff"/></svg>会員ログイン</button>
 </div></header>
 
@@ -230,6 +230,7 @@ footer h3{color:var(--ink);font-size:16px}
   <input id="lgPw" name="password" type="password" autocomplete="current-password" required>
   <p class="err" id="lgErr" role="alert"></p>
   <div class="demo"><b>見本用：</b>ID <code>wv-fuji</code>　パスワード <code>fuji3776</code></div>
+  <p style="margin:14px 0 0;font-size:14px"><a href="https://dapper-daffodil-f014a8.netlify.app/">← 大人のワンダーフォーゲル部のホームページへ</a></p>
   <div class="btns"><button type="button" id="lgCancel">閉じる</button><button type="submit" class="primary">ログイン</button></div>
  </form>
 </dialog>
@@ -401,9 +402,10 @@ $('lgForm').addEventListener('submit',e=>{e.preventDefault();
  if(!id||!pw){$('lgErr').textContent='IDとパスワードを入れてください。';return}
  if(id===DEMO.id&&pw===DEMO.pw){dlg.close();show(true)}
  else{$('lgErr').textContent='IDかパスワードが違います。';$('lgPw').value='';$('lgPw').focus()}});
-$('logout').addEventListener('click',()=>show(false));
+$('logout').addEventListener('click',()=>{show(false);location.href='https://dapper-daffodil-f014a8.netlify.app/'});
 let signed=false;try{signed=sessionStorage.getItem('wv-in')==='1'}catch(e){}
 if(signed) show(true);
+else if(location.hash==='#login') openL();
 
 // countdown to July 1
 const now=new Date();let y=now.getFullYear();let open=new Date(y,6,1);
