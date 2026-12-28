@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>富士登山部 会員サイト</title>
+<meta name="claude:search" content="富士登山部の会員向けサイトの見本。富士山に登るためのトレーニング計画と練習記録、4つの登山ルートの比較、持ち物チェックリスト、歩き方のコツ、高山病対策をまとめたガイドページ。朝焼けの富士山のイラストが目印の、登山サークル向けポータル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14161f);
+--ink:light-dark(#1d2233,#eceef5);
+--mute:light-dark(#5a6178,#a9afc4);
+--line:light-dark(#dde1ea,#2c3142);
+--panel:light-dark(#f3f5f9,#1c2030);
+--mt:light-dark(#3b4a7a,#8798d0);
+--mtdeep:light-dark(#26315a,#1f2742);
+--sun:#e9553b;
+--sunsoft:light-dark(#fde5dc,#3a221d);
+--ok:light-dark(#2f7d55,#6fcf98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.2;margin:0}
+h2{font-size:clamp(28px,4.5vw,40px);font-weight:900;margin-bottom:12px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--mt)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#2a3463 0%,#6a4f86 42%,#e47a5a 78%,#f6b27a 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end;padding-top:40px}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:900;line-height:1.05;margin-bottom:14px}
+.hero .lead{font-size:17px;max-width:30em;opacity:.95}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:2px 12px;font-size:13px;margin-bottom:14px}
+.count{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 32px}
+.count div{background:rgba(20,22,40,.35);border-radius:12px;padding:10px 16px}
+.count b{display:block;font:900 30px/1.1 "Zen Kaku Gothic New",sans-serif}
+.count span{font-size:13px;opacity:.9}
+.hero svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{order:1}.hero svg{order:2}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+nav a{padding:10px 14px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--sunsoft);outline:none}
+@media(max-width:900px){nav{position:static}}
+
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.tint{background:var(--panel)}
+.intro{color:var(--mute);max-width:44em;margin-bottom:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tint .card{background:var(--bg)}
+.card .tag{font-size:13px;color:var(--sun);font-weight:700}
+.card ul{margin:6px 0 0;padding-left:1.2em}
+.card li{margin:2px 0}
+.mute{color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* news */
+.news{display:grid;gap:10px}
+.news div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.news time{font-weight:700;color:var(--mt)}
+
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:28px}
+.phase{padding:18px 18px 18px 0;border-top:6px solid var(--mt)}
+.phase:nth-child(2){border-color:#5d64a6}.phase:nth-child(3){border-color:#a5609a}.phase:nth-child(4){border-color:var(--sun)}
+.phase .wk{font-size:13px;color:var(--mute);margin-top:10px}
+.phase h3{margin-top:2px}
+.phase .mt{font-size:14px;margin-top:8px}
+.phase .mt b{color:var(--sun)}
+@media(max-width:820px){.phases{grid-template-columns:1fr 1fr;gap:0 16px}}
+@media(max-width:480px){.phases{grid-template-columns:1fr}}
+
+/* tracker */
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+.trk td:first-child{min-width:11em}
+.trk input{width:24px;height:24px;accent-color:var(--sun);cursor:pointer}
+.trk small{display:block;color:var(--mute);font-size:13px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mt)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0}
+
+/* routes */
+.rt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-bottom:28px}
+.rt .card{border-top:6px solid var(--c)}
+.rt h3 span{font-size:14px;color:var(--mute);font-weight:500;margin-left:6px}
+.rt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:10px 0;font-size:15px}
+.rt dt{color:var(--mute)}.rt dd{margin:0;font-weight:700}
+.cmp h3{margin:20px 0 10px}
+.cmp .r{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.cmp .r div{height:22px;border-radius:6px;background:var(--c)}
+.cmp .r span:last-child{text-align:right;font-weight:700}
+
+/* gear */
+.gear{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.gear{grid-template-columns:1fr}}
+.chk{columns:2 240px;column-gap:24px}
+.chk label{display:flex;gap:10px;align-items:flex-start;break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.chk b{font-weight:700}
+.chk em{font-style:normal;font-size:12px;padding:0 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.must{background:var(--sunsoft);color:var(--sun)}
+.opt{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
+.chk small{display:block;color:var(--mute);font-size:13px;line-height:1.5}
+.chk input:checked+span b{text-decoration:line-through;opacity:.6}
+.layer{display:grid;gap:0}
+.layer div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:14px 0;border-left:4px solid var(--mt);padding-left:14px;position:relative}
+.layer div:first-child{border-color:var(--sun)}
+.layer strong{font:900 20px/1.1 "Zen Kaku Gothic New",sans-serif;color:var(--mt)}
+.layer div:first-child strong{color:var(--sun)}
+.temp{background:var(--mtdeep);color:#fff;border-radius:14px;padding:18px 20px;margin-top:18px}
+.temp b{font:900 34px/1 "Zen Kaku Gothic New",sans-serif}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.tips div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.tips h3{font-size:17px}
+.tips h3 i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#fff;font-size:14px;margin-right:8px;vertical-align:1px}
+
+.alert{border:2px solid var(--sun);background:var(--sunsoft);border-radius:14px;padding:18px 20px;margin-bottom:20px}
+.alert h3{color:var(--sun)}
+.sun{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sun span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+footer{padding:36px 0 56px;color:var(--mute);font-size:14px}
+footer h3{color:var(--ink);font-size:16px}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="txt">
+   <span class="badge">部員専用ページ（見本）</span>
+   <h1>みんなで、<br>富士山のてっぺんへ。</h1>
+   <p class="lead">富士登山部の会員サイトです。本番までのトレーニング、ルートの選び方、持ち物、歩き方のコツをここにまとめました。</p>
+   <div class="count">
+    <div><b id="cd">—</b><span>夏山シーズン開幕まで</span></div>
+    <div><b>3,776m</b><span>めざす頂上（剣ヶ峰）</span></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 640 380" role="img" aria-label="朝日が昇る富士山と、五合目から山頂へ続くジグザグの登山道のイラスト">
+   <circle cx="470" cy="120" r="46" fill="#ffd6a0" opacity=".9"/>
+   <circle cx="470" cy="120" r="76" fill="#ffd6a0" opacity=".18"/>
+   <path d="M0 380 L240 90 Q262 66 288 66 L352 66 Q378 66 400 90 L640 380 Z" fill="#3b4a7a"/>
+   <path d="M240 90 Q262 66 288 66 L352 66 Q378 66 400 90 L372 124 L352 108 L330 132 L306 110 L284 130 L262 112 Z" fill="#f7f8fc"/>
+   <path d="M0 380 L120 300 L220 330 L330 290 L460 330 L640 290 L640 380 Z" fill="#26315a"/>
+   <path d="M196 300 L250 278 L210 254 L270 232 L232 208 L290 188 L254 164 L306 146 L276 124 L318 104 L320 70" fill="none" stroke="#ffd6a0" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+   <g fill="#fff" font-family="Noto Sans JP,sans-serif" font-size="14" font-weight="700">
+    <circle cx="196" cy="300" r="6" fill="#e9553b"/><text x="96" y="305">五合目</text>
+    <circle cx="232" cy="208" r="5"/><text x="150" y="213">七合目</text>
+    <circle cx="276" cy="124" r="5"/><text x="194" y="129">九合目</text>
+    <circle cx="320" cy="70" r="7" fill="#e9553b"/><text x="292" y="50">山頂</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="ページ内リンク"><div class="wrap scroll">
+ <a href="#news">お知らせ</a><a href="#training">トレーニング</a><a href="#routes">ルート比較</a><a href="#gear">装備</a><a href="#walk">歩き方</a><a href="#safety">高山病と安全</a><a href="#rules">最新ルール</a>
+</div></nav>
+
+<section id="news"><div class="wrap">
+ <h2>部活のお知らせ</h2>
+ <p class="mute">※下の予定は見本です。実際の予定に差し替えます。</p>
+ <div class="news">
+  <div><time>3月 第2土曜</time><span><b>キックオフ会（オンライン）</b>　本番の日程・ルートの希望をとります。</span></div>
+  <div><time>4月 第3日曜</time><span><b>練習山行①　高尾山</b>　標高差およそ400m。登山靴とザックに慣れる回です。</span></div>
+  <div><time>5月 第4日曜</time><span><b>練習山行②　塔ノ岳</b>　標高差1,000m超・約7時間。体力チェックの回です。</span></div>
+  <div><time>6月 下旬</time><span><b>練習山行③　高い山で高度に慣れる</b>　乗鞍岳など2,500m以上の山を予定。</span></div>
+  <div><time>7〜8月</time><span><b>本番　富士登山（山小屋1泊）</b></span></div>
+ </div>
+</div></section>
+
+<section id="training" class="tint"><div class="wrap">
+ <h2>本番までのトレーニング</h2>
+ <p class="intro">五合目から山頂までは片道およそ6km。平地なら2時間ほどの距離ですが、富士山では標高差約1,400mを登るため、登りだけで6〜8時間かかります。長く歩ける持久力と、下りで膝を守る脚の筋力、高い場所に慣れることが大切です。本番の約4か月前から、4段階で少しずつ体を作っていきましょう。</p>
+
+ <div class="phases">
+  <div class="phase"><div class="wk">1〜4週目</div><h3>体を動かす習慣</h3><p>エスカレーターをやめて階段に。ウォーキングから始め、慣れたらジョギングへ。</p></div>
+  <div class="phase"><div class="wk">5〜8週目</div><h3>低い山に登る</h3><p>行動4〜5時間、標高差600m以下の山で、登山靴と荷物に慣れる。</p><div class="mt"><b>おすすめ</b>　高尾山・筑波山・御岳山・六甲山・金剛山</div></div>
+  <div class="phase"><div class="wk">9〜12週目</div><h3>長く歩く</h3><p>上り下りのあるコースで少しずつ距離を伸ばす。5時間以上歩いて本番の練習に。</p><div class="mt"><b>おすすめ</b>　金時山・塔ノ岳・谷川岳・金峰山・至仏山</div></div>
+  <div class="phase"><div class="wk">本番1〜2週前</div><h3>高い所に慣れる</h3><p>ロープウェイやバスで2,500m級へ。できれば1泊2日の登山も経験を。</p><div class="mt"><b>おすすめ</b>　乗鞍岳・木曽駒ヶ岳・立山・燕岳・日光白根山</div></div>
+ </div>
+
+ <h3>自宅でできる毎週のメニュー</h3>
+ <p class="mute">できた日にチェック。記録はこの端末のブラウザだけに保存されます。</p>
+ <div class="scroll">
+ <table class="trk" id="trk"><thead><tr><th>メニュー</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th></tr></thead><tbody></tbody></table>
+ </div>
+ <div class="row"><div style="flex:1;min-width:200px"><div class="bar"><i id="pbar"></i></div><span class="mute" id="ptxt"></span></div><button id="reset" type="button">今週の記録をリセット</button></div>
+ <p class="note">メニューは市販の富士登山ガイドブックにあるトレーニングを参考に、部としてまとめ直したものです。持病のある方は、始める前に主治医に相談してください。</p>
+</div></section>
+
+<section id="routes"><div class="wrap">
+ <h2>4つのルートを比べる</h2>
+ <p class="intro">富士山頂へ向かう登山道は、吉田・富士宮・須走・御殿場の4つ。初めての部活登山なら、山小屋と救護所が多い<b>吉田ルート</b>か、距離が最も短い<b>富士宮ルート</b>が候補です。</p>
+ <div class="rt" id="rt"></div>
+ <div class="cmp" id="cmp"></div>
+ <p class="note">距離・時間は五合目から山頂を往復し、お鉢めぐり（火口一周 約1時間20分）を含めた目安です。休憩時間は含みません。登山者数は2021年刊行のガイドブックに載っていた近年の平均です。</p>
+</div></section>
+
+<section id="gear" class="tint"><div class="wrap">
+ <h2>装備と持ち物</h2>
+ <p class="intro">山頂の夏は、東京の真冬並みの寒さ。いっぽう五合目の日中は汗ばむ暑さです。脱ぎ着しやすい重ね着と、雨や風から体を守る装備をそろえましょう。綿（コットン）の服は乾きにくく体を冷やすので避けます。</p>
+ <div class="gear">
+  <div>
+   <div class="row"><h3 style="margin:0">持ち物チェックリスト</h3><span class="mute" id="gtxt"></span></div>
+   <div class="chk" id="chk"></div>
+   <div class="row"><span class="mute">チェックはこの端末に保存されます。</span><button id="greset" type="button">チェックを外す</button></div>
+  </div>
+  <div>
+   <h3>標高ごとの服装</h3>
+   <div class="layer">
+    <div><strong>山頂<br><small style="font-size:13px">3,500m〜</small></strong><span>持っている服をすべて着る。フリースの上にレインウェア、ニット帽と手袋。御来光を待つ間は保温着も。</span></div>
+    <div><strong>山小屋<br><small style="font-size:13px">約3,000m</small></strong><span>寒さを感じたらフリースなどを重ね、風を防ぐ上着を羽織る。</span></div>
+    <div><strong>五合目<br><small style="font-size:13px">1,400〜2,400m</small></strong><span>晴れていれば速乾性のTシャツ1枚で十分。厚着で登り始めると汗で冷える。</span></div>
+   </div>
+   <div class="temp"><span>8月の山頂の気温</span><br><b>最低 4℃前後 ／ 最高 10℃前後</b><br><span style="font-size:14px">標高が1,000m上がるごとに約6℃下がります。強風が吹くと体感はさらに低くなります。</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="walk"><div class="wrap">
+ <h2>歩き方とバテないコツ</h2>
+ <p class="intro">基本は「少し遅すぎるかな」と思うくらいのゆっくりペース。小さい歩幅で、靴の裏全体をそっと置くように歩きます。元気なうちに急いで、後でバテるのがいちばん危険です。</p>
+ <div class="tips" id="tips"></div>
+</div></section>
+
+<section id="safety" class="tint"><div class="wrap">
+ <h2>高山病と安全</h2>
+ <p class="intro">富士山の悩みのひとつが高山病です。標高2,000mを超えると起こりやすく、五合目より上はその範囲。山頂付近の空気中の酸素は、平地のおよそ3分の2になります。</p>
+ <div class="alert"><h3>症状が出たら、まず休む。治らなければ下山する</h3><p style="margin:0">頭痛、吐き気、めまい、食欲がない、眠れない、ひどいだるさが主な症状です。休んでも良くならないときは、すぐに標高を下げることが一番の対処法です。具合の悪い人を<b>絶対に一人で下山させず</b>、必ず誰かが付き添います。</p></div>
+ <div class="grid">
+  <div class="card"><span class="tag">予防 1</span><h3>ゆっくり高度を上げる</h3><p>五合目に着いたら1〜2時間ほど過ごして、体を高さに慣らしてから出発します。</p></div>
+  <div class="card"><span class="tag">予防 2</span><h3>深い呼吸と水分</h3><p>意識して深く呼吸し、のどが渇く前に水分をとります。息が乱れたら、ゆっくり大きく深呼吸して整えましょう。</p></div>
+  <div class="card"><span class="tag">予防 3</span><h3>2人1組で見守る</h3><p>部では2人1組のバディを組み、休憩のたびに互いの顔色や様子を確認します。</p></div>
+  <div class="card"><span class="tag">予防 4</span><h3>弾丸登山はしない</h3><p>山小屋に泊まらず夜通し山頂をめざす登り方は、寝不足と疲れで事故につながります。部では山小屋泊を基本にします。</p></div>
+  <div class="card"><span class="tag">予防 5</span><h3>体調を整えて臨む</h3><p>風邪のときは登山を中止します。持病のある方は、事前に主治医へ相談してください。</p></div>
+  <div class="card"><span class="tag">落石に注意</span><h3>夜はヘルメットを</h3><p>暗いうちに歩くと落石に気づきにくくなります。夜間に行動するときはヘルメットがあると安心です。</p></div>
+ </div>
+</div></section>
+
+<section id="rules"><div class="wrap">
+ <h2>最新ルールの確認</h2>
+ <p class="intro">登山期間、入山料、事前登録、五合目の通行時間などのルールは年ごとに変わります。山行の前に、必ず公式情報で確認してください。</p>
+ <div class="grid">
+  <div class="card"><span class="tag">登山シーズン</span><h3>例年7月上旬〜9月上旬</h3><p>ルートごとに開山日が決まります。期間外の一般登山は原則禁止です。</p></div>
+  <div class="card"><span class="tag">入山料・事前登録</span><h3>山梨県・静岡県ともに導入</h3><p>近年は両県で入山料の徴収と事前登録が行われています。金額や手続きは公式サイトで最新を確認しましょう。</p></div>
+  <div class="card"><span class="tag">公式サイト</span><h3>富士登山オフィシャルサイト</h3><p><a href="https://www.fujisan-climb.jp/" target="_blank" rel="noopener">www.fujisan-climb.jp</a><br><span class="mute">開山日、規制、山小屋の情報が載っています。</span></p></div>
+ </div>
+ <h3 style="margin-top:28px">山頂の御来光の時刻（目安）</h3>
+ <div class="sun"><span>7月上旬 4:27頃</span><span>7月下旬 4:41頃</span><span>8月上旬 4:46頃</span><span>8月下旬 5:03頃</span><span>9月上旬 5:14頃</span></div>
+</div></section>
+
+<footer><div class="wrap">
+ <h3>このページの内容について</h3>
+ <p>トレーニング・装備・歩き方などの解説は、部で共有している富士登山のガイドブック2冊（2021年ごろ刊行）を参考に、部の言葉でまとめ直したものです。本の写真やイラストは載せていません。数字は刊行当時のものを含みます。最新のルールや規制は公式情報で確認してください。</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// countdown to July 1
+const now=new Date();let y=now.getFullYear();let open=new Date(y,6,1);
+if(now>new Date(y,8,10)) open=new Date(y+1,6,1);
+const days=Math.ceil((open-now)/864e5);
+$('cd').textContent=days>0?days+'日':'シーズン中';
+
+// tracker
+const menu=[
+ ['スクワット','朝晩10回ずつ・1日30回から。慣れたら30回×3セット'],
+ ['プランク','1日5秒から始め、50秒続けられるのが目標'],
+ ['呼吸筋ストレッチ','背中を反らせて胸を開く。1日30秒から'],
+ ['坂道・階段ウォーキング','1時間ほど。慣れたらザックを背負って'],
+ ['登山前体操（3分）','疲れた日はこれだけでもOK']
+];
+const tk='fuji-trk-v1';let tv=store.get(tk,{});
+$('trk').tBodies[0].innerHTML=menu.map((m,i)=>'<tr><td><b>'+m[0]+'</b><small>'+m[1]+'</small></td>'+[0,1,2,3,4,5,6].map(d=>'<td><input type="checkbox" id="t'+i+'-'+d+'" aria-label="'+m[0]+' '+'月火水木金土日'[d]+'曜"></td>').join('')+'</tr>').join('');
+const tbox=[...document.querySelectorAll('#trk input')];
+const tdraw=()=>{const n=tbox.filter(b=>b.checked).length;$('pbar').style.width=(n/tbox.length*100)+'%';$('ptxt').textContent='今週の達成：'+n+' / '+tbox.length};
+tbox.forEach(b=>{b.checked=!!tv[b.id];b.addEventListener('change',()=>{tv[b.id]=b.checked;store.set(tk,tv);tdraw()})});
+$('reset').addEventListener('click',()=>{tbox.forEach(b=>b.checked=false);tv={};store.set(tk,tv);tdraw()});
+tdraw();
+
+// routes
+const R=[
+ {n:'吉田ルート',e:'山梨県側',c:'#d9a21b',start:'富士スバルライン五合目（約2,305m）',km:17.4,up:1471,t:695,ut:'6時間25分',dt:'3時間50分',ppl:156000,f:['登山者が最も多く、山小屋が充実','救護所が2か所あり初心者に心強い','新宿などからの直行バスがありアクセス便利','下りは専用の下山道を使う']},
+ {n:'富士宮ルート',e:'静岡県側',c:'#3b5bb5',start:'富士宮口五合目（約2,390m）',km:12.2,up:1386,t:655,ut:'5時間45分',dt:'3時間50分',ppl:59000,f:['山頂まで最短の距離','山小屋が合目ごとにあり計画が立てやすい','登りと下りが同じ道で迷いにくい','駿河湾を見下ろす景色']},
+ {n:'須走ルート',e:'静岡県側',c:'#c8432f',start:'須走口五合目（約1,970m）',km:16.1,up:1806,t:720,ut:'7時間',dt:'3時間40分',ppl:24000,f:['六合目までは林の中を歩く','下りは砂の斜面「砂走り」を一気に下る','東側なので途中でも御来光が見やすい','八合目で吉田ルートと合流し混みやすい']},
+ {n:'御殿場ルート',e:'静岡県側',c:'#2f8a5a',start:'御殿場口新五合目（約1,440m）',km:20.8,up:2336,t:845,ut:'8時間15分',dt:'4時間30分',ppl:15000,f:['標高差・距離ともに最大の上級者向け','人が少なくマイペースで歩ける','下りの「大砂走り」は爽快','山小屋が少ないので計画は慎重に']}
+];
+const h=t=>Math.floor(t/60)+'時間'+(t%60?t%60+'分':'');
+$('rt').innerHTML=R.map(r=>'<div class="card" style="--c:'+r.c+'"><h3>'+r.n+'<span>'+r.e+'</span></h3><dl><dt>出発</dt><dd>'+r.start+'</dd><dt>標高差</dt><dd>'+r.up.toLocaleString()+'m</dd><dt>登り</dt><dd>'+r.ut+'</dd><dt>下り</dt><dd>'+r.dt+'</dd></dl><ul>'+r.f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
+const bars=(title,key,fmt)=>{const mx=Math.max(...R.map(r=>r[key]));return '<h3>'+title+'</h3>'+R.map(r=>'<div class="r" style="--c:'+r.c+'"><span>'+r.n.replace('ルート','')+'</span><div style="width:'+(r[key]/mx*100)+'%"></div><span>'+fmt(r[key])+'</span></div>').join('')};
+$('cmp').innerHTML=bars('往復のコースタイム','t',h)+bars('標高差','up',v=>v.toLocaleString()+'m')+bars('1シーズンの登山者数','ppl',v=>'約'+(v/10000).toFixed(1)+'万人');
+
+// gear
+const G=[
+ ['登山靴',1,'足首まで覆うミッドカットかハイカット。お店で足に合わせて'],
+ ['ザック（20〜30L）',1,'腰ベルト付き。ザックカバーも'],
+ ['レインウェア上下',1,'上下が分かれた防水透湿タイプ。ポンチョは不可。防風着にもなる'],
+ ['フリース・薄手ダウン',1,'山頂や山小屋での防寒に'],
+ ['速乾性のシャツ＋着替え',1,'汗で濡れたときの替えを1枚'],
+ ['登山用パンツ＋タイツ',1,'ストレッチ性のあるもの。ジーンズは不可'],
+ ['ヘッドランプ',1,'夜や早朝の行動に。予備の電池も'],
+ ['帽子（日よけ・ニット）',1,'日中は日よけ、夜は耳まで覆うニット帽'],
+ ['手袋',1,'防水タイプがあると雨でも冷えない'],
+ ['水（1L以上）',1,'山小屋でも買えるが割高'],
+ ['行動食・非常食',1,'チョコ、ようかん、ナッツ、塩分のとれるもの'],
+ ['地図・登山計画書',1,'スマホの地図アプリと紙の地図の両方'],
+ ['スマホ・モバイルバッテリー',1,'充電できる山小屋は少ない'],
+ ['現金・小銭',1,'山のトイレは1回100〜300円ほど'],
+ ['健康保険証（コピー可）',1,''],
+ ['日焼け止め・サングラス',1,'標高が高いと紫外線が強い'],
+ ['救急セット・常備薬',1,'絆創膏、痛み止めなど'],
+ ['ゴミ袋・ビニール袋',1,'ゴミは持ち帰り'],
+ ['トレッキングポール',0,'下りで膝が楽になる'],
+ ['スパッツ（ゲイター）',0,'砂や小石が靴に入るのを防ぐ'],
+ ['マスク・ネックゲイター',0,'下りの砂ぼこり対策'],
+ ['ヘルメット',0,'夜間に歩くなら推奨'],
+ ['保温ボトル',0,'温かい飲み物で体が温まる'],
+ ['耳栓・アイマスク',0,'山小屋でよく眠るために'],
+ ['カイロ',0,'御来光待ちの寒さに']
+];
+const gk='fuji-gear-v1';let gv=store.get(gk,{});
+$('chk').innerHTML=G.map((g,i)=>'<label><input type="checkbox" id="g'+i+'"><span><b>'+g[0]+'</b><em class="'+(g[1]?'must">必ず':'opt">あると便利')+'</em>'+(g[2]?'<small>'+g[2]+'</small>':'')+'</span></label>').join('');
+const gbox=[...document.querySelectorAll('#chk input')];
+const gdraw=()=>{$('gtxt').textContent=gbox.filter(b=>b.checked).length+' / '+gbox.length+' 準備OK'};
+gbox.forEach(b=>{b.checked=!!gv[b.id];b.addEventListener('change',()=>{gv[b.id]=b.checked;store.set(gk,gv);gdraw()})});
+$('greset').addEventListener('click',()=>{gbox.forEach(b=>b.checked=false);gv={};store.set(gk,gv);gdraw()});
+gdraw();
+
+// tips
+const T=[
+ ['五合目までのバスで寝ない','寝ると呼吸が浅くなり、高山病になりやすくなります。'],
+ ['五合目で1〜2時間過ごす','食事や身支度をしながら、体を高さに慣らします。'],
+ ['靴はかかとを合わせて履く','かかとをトントンと合わせ、下から順にひもを締めます。'],
+ ['ザックは腰で背負う','腰ベルトを先に締め、次に肩ひも、最後に胸のベルト。'],
+ ['小さな歩幅でゆっくり','足の裏全体を置くように。大股はスリップと疲れのもと。'],
+ ['休憩は1時間に1回','最初は30〜40分で一度休み、あとは50分〜1時間おきに5〜10分。'],
+ ['のどが渇く前に飲む','ひと口ずつこまめに。スポーツドリンクなら塩分もとれます。'],
+ ['行動食はこまめに','空腹になってからでは遅い。休憩ごとに少しずつ。'],
+ ['深呼吸をする','口をすぼめて一気に吐くと、自然に大きく吸えます。'],
+ ['下りはひもを締め直す','つま先と足首をしっかり締め、ポールを使いリズムよく。']
+];
+$('tips').innerHTML=T.map((t,i)=>'<div><h3><i>'+(i+1)+'</i>'+t[0]+'</h3><p class="mute" style="margin:0">'+t[1]+'</p></div>').join('');
+}
+</script>
+</body>
+</html>
