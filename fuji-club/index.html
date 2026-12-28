@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>富士登山部 会員サイト</title>
-<meta name="claude:search" content="富士登山部の会員向けサイトの見本。富士山に登るためのトレーニング計画と練習記録、4つの登山ルートの比較、持ち物チェックリスト、歩き方のコツ、高山病対策をまとめたガイドページ。朝焼けの富士山のイラストが目印の、登山サークル向けポータル。">
+<title>大人のワンダーフォーゲル部</title>
+<meta name="claude:search" content="社会人の登山サークル「大人のワンダーフォーゲル部」のホームページの見本。右上の会員ログインからIDとパスワードを入れると、富士登山部の会員専用ページに入れる。会員ページにはトレーニング計画と練習記録、4つの登山ルートの比較、持ち物チェックリスト、歩き方のコツ、高山病対策、富士山の最新ルールがある。朝焼けの山のイラストが目印。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -135,12 +135,102 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .alert h3{color:var(--sun)}
 .sun{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .sun span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+/* public site */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.logo{font:900 20px/1.2 "Zen Kaku Gothic New",sans-serif;color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:34px;flex:none}
+.pubhead{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6}
+.loginbtn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#fff;border:0;border-radius:99px;padding:8px 18px 8px 10px;font-weight:700}
+.loginbtn:hover{filter:brightness(1.08)}
+.loginbtn svg{width:26px;height:26px}
+@media(max-width:480px){.logo{font-size:16px}.loginbtn{padding:6px 12px 6px 8px;font-size:14px}}
+.phero{background:linear-gradient(180deg,#2a3463 0%,#6a4f86 45%,#e47a5a 85%,#f6b27a 100%);color:#fff}
+.phero .wrap{padding-top:56px}
+.phero h1{font-size:clamp(34px,6vw,52px);font-weight:900;line-height:1.08;margin-bottom:14px}
+.phero p{font-size:17px;max-width:32em}
+.phero svg{display:block;width:100%;height:auto;margin-top:24px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.acts .card b{font:900 30px/1.1 "Zen Kaku Gothic New",sans-serif;color:var(--sun);display:block;margin-bottom:4px}
+.club{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--mtdeep);color:#fff;border-radius:18px;padding:28px}
+.club h3{font-size:24px}
+@media(max-width:700px){.club{grid-template-columns:1fr}}
+/* login dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(420px,calc(100% - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,22,40,.6)}
+dialog form{padding:28px}
+dialog h2{font-size:26px;margin-bottom:6px}
+dialog label{display:block;font-weight:700;margin-top:16px;font-size:15px}
+dialog input{display:block;width:100%;font:inherit;font-size:16px;min-height:46px;padding:8px 12px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.err{color:var(--sun);font-weight:700;min-height:1.6em;margin:10px 0 0;font-size:15px}
+.demo{background:var(--panel);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px}
+.btns{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.primary{background:var(--sun);color:#fff;border:0;font-weight:700}
+.mbar{background:var(--mtdeep);color:#fff}
+.mbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;font-size:14px}
+.mbar button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:40px}
+.mine{border:2px dashed var(--mt);border-radius:14px;padding:20px;background:var(--bg)}
+.upd{display:grid;gap:0}
+.upd div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.upd b{color:var(--mt)}
+@media(max-width:560px){.upd div,.news div{grid-template-columns:1fr;gap:2px}}
 footer{padding:36px 0 56px;color:var(--mute);font-size:14px}
 footer h3{color:var(--ink);font-size:16px}
 </style>
 </head>
 <body>
 
+<div id="public">
+<header class="pubhead"><div class="wrap top">
+ <a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#3b4a7a"/><path d="M5 25 L14 12 L18 17 L21 13 L29 25 Z" fill="#fff"/><circle cx="24" cy="10" r="3" fill="#e9553b"/></svg>大人のワンダーフォーゲル部</a>
+ <button class="loginbtn" id="openLogin" type="button" aria-haspopup="dialog"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="rgba(255,255,255,.25)"/><circle cx="13" cy="10" r="4.2" fill="#fff"/><path d="M5.5 21c1.3-4 4.3-5.6 7.5-5.6s6.2 1.6 7.5 5.6" fill="#fff"/></svg>会員ログイン</button>
+</div></header>
+
+<div class="phero"><div class="wrap">
+ <h1>大人になっても、<br>山はおもしろい。</h1>
+ <p>社会人のための登山サークルです。低い山のハイキングから、仲間と目指す富士山まで。自分のペースで、季節の山を歩いています。</p>
+ <svg viewBox="0 0 1200 260" preserveAspectRatio="none" role="img" aria-label="朝焼けに浮かぶ山並みのイラスト" style="height:clamp(120px,22vw,240px)">
+  <circle cx="860" cy="120" r="48" fill="#ffd6a0" opacity=".9"/>
+  <path d="M0 260 L0 170 L140 90 L230 140 L360 60 L470 130 L560 100 L700 30 Q720 20 740 30 L880 120 L980 80 L1100 140 L1200 110 L1200 260 Z" fill="#3b4a7a"/>
+  <path d="M700 30 Q720 20 740 30 L770 50 L750 46 L735 58 L718 46 L700 56 L684 44 Z" fill="#f7f8fc"/>
+  <path d="M0 260 L0 210 L180 160 L330 200 L520 150 L700 205 L900 165 L1060 200 L1200 170 L1200 260 Z" fill="#26315a"/>
+ </svg>
+</div></div>
+
+<section><div class="wrap">
+ <h2>こんな活動をしています</h2>
+ <p class="mute">※内容は見本です。</p>
+ <div class="acts">
+  <div class="card"><b>月1〜2回</b><h3>日帰りハイキング</h3><p>高尾山や丹沢など、電車で行ける山が中心。初めての方はここから。</p></div>
+  <div class="card"><b>夏</b><h3>山小屋泊の縦走</h3><p>アルプスや八ヶ岳へ。山小屋で過ごす夜も楽しみのひとつです。</p></div>
+  <div class="card"><b>通年</b><h3>安全講習・装備相談</h3><p>地図の読み方や救急の基本を、みんなで学びます。</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="club">
+  <div><span class="badge">部内サークル</span><h3>富士登山部</h3><p style="margin:8px 0 0">日本一の山頂を、仲間と一緒に目指すチームです。本番までのトレーニングや装備の情報は、会員専用ページで共有しています。</p></div>
+  <div><p style="margin:0 0 12px">部員の方は、右上の「会員ログイン」から入れます。</p><button class="loginbtn" id="openLogin2" type="button">会員専用ページへ</button></div>
+ </div>
+</div></section>
+<footer><div class="wrap">© 大人のワンダーフォーゲル部（見本サイト）</div></footer>
+</div>
+
+<dialog id="login" aria-labelledby="lgTitle">
+ <form id="lgForm" novalidate>
+  <h2 id="lgTitle">会員ログイン</h2>
+  <p class="mute" style="margin:0">部員に配られたIDとパスワードを入れてください。</p>
+  <label for="lgId">ID</label>
+  <input id="lgId" name="username" autocomplete="username" required>
+  <label for="lgPw">パスワード</label>
+  <input id="lgPw" name="password" type="password" autocomplete="current-password" required>
+  <p class="err" id="lgErr" role="alert"></p>
+  <div class="demo"><b>見本用：</b>ID <code>wv-fuji</code>　パスワード <code>fuji3776</code></div>
+  <div class="btns"><button type="button" id="lgCancel">閉じる</button><button type="submit" class="primary">ログイン</button></div>
+ </form>
+</dialog>
+
+<div id="member" hidden>
+<div class="mbar"><div class="wrap"><span>富士登山部　会員専用ページ</span><button type="button" id="logout">ログアウト</button></div></div>
 <header class="hero" id="top">
  <div class="wrap">
   <div class="txt">
@@ -170,7 +260,7 @@ footer h3{color:var(--ink);font-size:16px}
 </header>
 
 <nav aria-label="ページ内リンク"><div class="wrap scroll">
- <a href="#news">お知らせ</a><a href="#training">トレーニング</a><a href="#routes">ルート比較</a><a href="#gear">装備</a><a href="#walk">歩き方</a><a href="#safety">高山病と安全</a><a href="#rules">最新ルール</a>
+ <a href="#news">お知らせ</a><a href="#training">トレーニング</a><a href="#routes">ルート比較</a><a href="#gear">装備</a><a href="#walk">歩き方</a><a href="#safety">高山病と安全</a><a href="#huts">山小屋</a><a href="#album">アルバム</a><a href="#rules">最新情報</a>
 </div></nav>
 
 <section id="news"><div class="wrap">
@@ -254,12 +344,28 @@ footer h3{color:var(--ink);font-size:16px}
  </div>
 </div></section>
 
+<section id="huts" class="tint"><div class="wrap">
+ <h2>山小屋の選び方と予約のコツ</h2>
+ <div class="mine"><span class="tag" style="color:var(--sun);font-weight:700">担当者のページ</span><h3>ここに担当者の解説が入ります</h3><p class="mute" style="margin:0">文章が届いたら、このスペースに載せます。</p></div>
+</div></section>
+
+<section id="album"><div class="wrap">
+ <h2>過去のアルバム</h2>
+ <p class="intro">これまでの富士登山の写真です。リンクを開くと、アルバムのページが別の画面で開きます。</p>
+ <div class="mine" id="albums"><h3>アルバムのリンクを準備中です</h3><p class="mute" style="margin:0">リンクが届いたら、年や回ごとにここへ並べます。</p></div>
+</div></section>
+
 <section id="rules"><div class="wrap">
- <h2>最新ルールの確認</h2>
- <p class="intro">登山期間、入山料、事前登録、五合目の通行時間などのルールは年ごとに変わります。山行の前に、必ず公式情報で確認してください。</p>
- <div class="grid">
-  <div class="card"><span class="tag">登山シーズン</span><h3>例年7月上旬〜9月上旬</h3><p>ルートごとに開山日が決まります。期間外の一般登山は原則禁止です。</p></div>
-  <div class="card"><span class="tag">入山料・事前登録</span><h3>山梨県・静岡県ともに導入</h3><p>近年は両県で入山料の徴収と事前登録が行われています。金額や手続きは公式サイトで最新を確認しましょう。</p></div>
+ <h2>富士登山の最新情報</h2>
+ <p class="intro">入山料・事前登録・通行時間などのルールは毎年見直されます。下は<b>2026年シーズンの内容</b>です。2027年の内容は春ごろに発表されるので、決まりしだいここを更新します。</p>
+ <div class="upd">
+  <div><b>入山料</b><span>4つのルートすべてで<b>1人4,000円</b>。</span></div>
+  <div><b>吉田ルート（山梨県）</b><span>専用サイトで事前に予約・支払いができ、現地で払うこともできました。山小屋に泊まらない人は1日4,000人まで。<b>14時から翌3時までは五合目のゲートから登れません</b>（山小屋に泊まる人は除く）。</span></div>
+  <div><b>富士宮・須走・御殿場ルート（静岡県）</b><span>「FUJI NAVI」での<b>事前登録・支払いと、事前学習</b>が必要でした。</span></div>
+  <div><b>開山期間</b><span>吉田ルートは7月1日から、静岡県側は7月10日ごろから、いずれも9月10日ごろまで（2026年の例）。</span></div>
+ </div>
+ <p class="note">この欄は民間の登山情報サイトの記事をもとにまとめたものです。日付や人数には記事によって違いがあるため、山行の前に必ず公式情報を確認してください。</p>
+ <div class="grid" style="margin-top:20px">
   <div class="card"><span class="tag">公式サイト</span><h3>富士登山オフィシャルサイト</h3><p><a href="https://www.fujisan-climb.jp/" target="_blank" rel="noopener">www.fujisan-climb.jp</a><br><span class="mute">開山日、規制、山小屋の情報が載っています。</span></p></div>
  </div>
  <h3 style="margin-top:28px">山頂の御来光の時刻（目安）</h3>
@@ -270,11 +376,29 @@ footer h3{color:var(--ink);font-size:16px}
  <h3>このページの内容について</h3>
  <p>トレーニング・装備・歩き方などの解説は、部で共有している富士登山のガイドブック2冊（2021年ごろ刊行）を参考に、部の言葉でまとめ直したものです。本の写真やイラストは載せていません。数字は刊行当時のものを含みます。最新のルールや規制は公式情報で確認してください。</p>
 </div></footer>
+</div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// demo login (見本：本物の保護ではありません)
+const DEMO={id:'wv-fuji',pw:'fuji3776'};
+const dlg=$('login');
+const show=on=>{$('public').hidden=on;$('member').hidden=!on;try{on?sessionStorage.setItem('wv-in','1'):sessionStorage.removeItem('wv-in')}catch(e){}scrollTo(0,0)};
+const openL=()=>{$('lgErr').textContent='';$('lgForm').reset();dlg.showModal();$('lgId').focus()};
+$('openLogin').addEventListener('click',openL);
+$('openLogin2').addEventListener('click',openL);
+$('lgCancel').addEventListener('click',()=>dlg.close());
+$('lgForm').addEventListener('submit',e=>{e.preventDefault();
+ const id=$('lgId').value.trim(),pw=$('lgPw').value;
+ if(!id||!pw){$('lgErr').textContent='IDとパスワードを入れてください。';return}
+ if(id===DEMO.id&&pw===DEMO.pw){dlg.close();show(true)}
+ else{$('lgErr').textContent='IDかパスワードが違います。';$('lgPw').value='';$('lgPw').focus()}});
+$('logout').addEventListener('click',()=>show(false));
+let signed=false;try{signed=sessionStorage.getItem('wv-in')==='1'}catch(e){}
+if(signed) show(true);
 
 // countdown to July 1
 const now=new Date();let y=now.getFullYear();let open=new Date(y,6,1);
