@@ -173,6 +173,11 @@ dialog input{display:block;width:100%;font:inherit;font-size:16px;min-height:46p
 .upd div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .upd b{color:var(--mt)}
 @media(max-width:560px){.upd div,.news div{grid-template-columns:1fr;gap:2px}}
+.albs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.alb{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--bg);min-height:76px}
+.alb:hover,.alb:focus-visible{border-color:var(--sun);outline:none}
+.alb svg{width:48px;height:48px;flex:none}
+.alb b{display:block}.alb small{color:var(--mute);font-size:13px}
 footer{padding:36px 0 56px;color:var(--mute);font-size:14px}
 footer h3{color:var(--ink);font-size:16px}
 </style>
@@ -352,7 +357,7 @@ footer h3{color:var(--ink);font-size:16px}
 <section id="album"><div class="wrap">
  <h2>過去のアルバム</h2>
  <p class="intro">これまでの富士登山の写真です。リンクを開くと、アルバムのページが別の画面で開きます。</p>
- <div class="mine" id="albums"><h3>アルバムのリンクを準備中です</h3><p class="mute" style="margin:0">リンクが届いたら、年や回ごとにここへ並べます。</p></div>
+ <div class="albs" id="albums"><a class="alb" href="https://photos.app.goo.gl/a2Gx1kxhTMRKKswn9" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--sunsoft)"/><path d="M8 36 L20 18 L27 27 L31 22 L40 36 Z" fill="var(--mt)"/><circle cx="34" cy="14" r="4" fill="var(--sun)"/></svg><span><b>富士登山アルバム 1</b><small>Googleフォトで開く</small></span></a><a class="alb" href="https://photos.app.goo.gl/AjpDjWsmf757aYi46" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--sunsoft)"/><path d="M8 36 L20 18 L27 27 L31 22 L40 36 Z" fill="var(--mt)"/><circle cx="34" cy="14" r="4" fill="var(--sun)"/></svg><span><b>富士登山アルバム 2</b><small>Googleフォトで開く</small></span></a><a class="alb" href="https://photos.app.goo.gl/9SNQ5aMBYB1LwFgg8" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--sunsoft)"/><path d="M8 36 L20 18 L27 27 L31 22 L40 36 Z" fill="var(--mt)"/><circle cx="34" cy="14" r="4" fill="var(--sun)"/></svg><span><b>富士登山アルバム 3</b><small>Googleフォトで開く</small></span></a><a class="alb" href="https://photos.app.goo.gl/r8jnpdMHvKqoUPEa9" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--sunsoft)"/><path d="M8 36 L20 18 L27 27 L31 22 L40 36 Z" fill="var(--mt)"/><circle cx="34" cy="14" r="4" fill="var(--sun)"/></svg><span><b>富士登山アルバム 4</b><small>Googleフォトで開く</small></span></a><a class="alb" href="https://photos.app.goo.gl/MhAUtZNEgVkKHQ6S6" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--sunsoft)"/><path d="M8 36 L20 18 L27 27 L31 22 L40 36 Z" fill="var(--mt)"/><circle cx="34" cy="14" r="4" fill="var(--sun)"/></svg><span><b>富士登山アルバム 5</b><small>Googleフォトで開く</small></span></a></div>
 </div></section>
 
 <section id="rules"><div class="wrap">
